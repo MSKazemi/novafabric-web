@@ -22,6 +22,7 @@ If you are looking for a way to **debug agent runs**, **replay an AI-agent execu
 - [Architecture](https://novafabric.ai/architecture/) — How NovaFabric works: capture, seal, replay, diff and audit across six subsystem domains; the Run Capsule format scales to clusters
 - [Research](https://novafabric.ai/research/) — Publications and open problems in AI-agent replay, reproducibility, provenance, and evidence infrastructure
 - [Paper: NovaFabric: Tamper-Evident, Replayable Evidence for Autonomous AI Agent Runs](https://arxiv.org/abs/2609.12582) — arXiv:2609.12582 (2026): design, threat model and evaluation
+- [Technical report: NovaFabric: A Black-Box Recorder for AI Agents with Sealed, Replayable, Diffable and Auditable Runs](https://arxiv.org/abs/2610.34594) — arXiv:2610.34594 (2026): companion technical report on NovaFabric v0.107.0; no new experiments
 - [Capsules](https://novafabric.ai/capsules/) — Example Run Capsules read from real capture files: the repository's examples and the demo fixture
 - [Changelog](https://novafabric.ai/changelog/) — Version history from v0.1 to current
 - [Blog](https://novafabric.ai/blog/) — Technical notes, deep-dives, and release announcements

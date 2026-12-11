@@ -157,12 +157,20 @@ const softwareApplicationSchema = {
   downloadUrl: "https://pypi.org/project/novafabric/",
   codeRepository: "https://github.com/MSKazemi/novafabric",
   softwareVersion: VERSION,
-  citation: {
-    "@type": "ScholarlyArticle",
-    headline: "NovaFabric: Tamper-Evident, Replayable Evidence for Autonomous AI Agent Runs",
-    url: "https://arxiv.org/abs/2609.12582",
-    datePublished: "2026-09-11",
-  },
+  citation: [
+    {
+      "@type": "ScholarlyArticle",
+      headline: "NovaFabric: Tamper-Evident, Replayable Evidence for Autonomous AI Agent Runs",
+      url: "https://arxiv.org/abs/2609.12582",
+      datePublished: "2026-09-11",
+    },
+    {
+      "@type": "ScholarlyArticle",
+      headline: "NovaFabric: A Black-Box Recorder for AI Agents with Sealed, Replayable, Diffable and Auditable Runs",
+      url: "https://arxiv.org/abs/2610.34594",
+      datePublished: "2026-10-25",
+    },
+  ],
   runtimePlatform: `Python ${REQUIRES_PYTHON}`,
   license: "https://www.apache.org/licenses/LICENSE-2.0",
   isAccessibleForFree: true,
