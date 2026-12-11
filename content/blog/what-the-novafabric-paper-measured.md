@@ -13,13 +13,13 @@ excerpt: The NovaFabric arXiv paper's results at the scope each was measured, th
 
 The paper asks eight research questions about NovaFabric and reports each at the scope it was measured. This post lists the results, then the defects the evaluation turned up, because the defects are the more useful half.
 
-Agent-level results come from ten release-decision scenarios on one CPU-only host with a single local model (`qwen3:8b`), so treat them as properties of that setup, not of agents in general.
+Agent-level results come from ten release-decision scenarios on one CPU-only host with a single local model (`qwen3:8b`), so treat them as properties of that setup, not of agents in general. RQ1 is the exception: it used ten capsules of five other testbench workloads, whose model calls went to a local Ollama server.
 
 ## The results
 
 | Question | What was measured | Result, at its scope |
 |---|---|---|
-| **RQ1 Replay** | Does mocked replay serve model responses from the capsule? | No live model call observed in 10 of 10 scenarios. No tool-using workload completed cleanly: 2 of 10 exited within 300 s, both non-zero, and 8 timed out. Tool responses were not substituted in the evaluated build |
+| **RQ1 Replay** | Does mocked replay serve model responses from the capsule? | Not shown. No replay of ten capsules completed: 2 ran no workload and exited non-zero, and 8 were stopped at 300 s. None of the 28 recorded model calls held a response to serve. Whether the 8 stopped replays reached a live model was not measured. Tool responses were not substituted in the evaluated build |
 | **RQ2 Sealing** | Are tampered capsules detected? | The trust-layer test suite rejected all 3 mutation classes tested. End to end through the shipped verifier, v0.101.0 rejected 3 of 8 capsule mutations and v0.106.1 rejects all 8 |
 | **RQ3 Capture** | Does capture record the event surface, and at what cost? | Every model call (130) and every completed MCP tool call (430 of 430; 430 of 470 attempted) was recorded. Completeness against each scenario's declared evidence streams was 0.652 (95% CI ±0.064, ten scenarios). Median wall-clock overhead was +1.9% on this host |
 | **RQ4 Linkage** | Does parent/child linkage work for distributed runs? | The linkage algorithm is unit-verified (31 of 31). End-to-end linkage through the capsule path was not recorded, and the paper says so |
@@ -28,7 +28,9 @@ Agent-level results come from ten release-decision scenarios on one CPU-only hos
 | **RQ7 Redaction** | Are planted credentials removed, and are decoys kept? | After a rule-pack repair, 14 of 14 planted credential types redacted and 9 of 9 decoys preserved, on a synthetic corpus |
 | **RQ8 Fleet ingest** | What does capsule ingest do at 314 machines across ten regions? | Lossless (41,774 of 41,774 uploads stored) but capped at 61.6 req/s across a 9 times load span, with a 26.8 s p99 |
 
-Two of those rows need a second look.
+Three of those rows need a second look.
+
+**The replay result in v1 is withdrawn.** v1 reports no live model call in 10 of 10 replays. The retained records do not support that. The harness that produced the figure counted exit status 0 or 1 as a pass and recorded every timeout as a pass, so it could not report a failure, and nothing outside the replay engine watched the model server.
 
 **The ingest ceiling is a worker-pool property.** Little's Law, a concurrency-1 control and a worker-count intervention attribute the cap to per-worker serialisation, not saturation. It bounds how fast capsules can arrive. It says nothing about the cost of capture or sealing.
 
@@ -50,7 +52,7 @@ The lesson the paper draws is that "it looks fine" is not a correctness criterio
 
 - **They do not show that agents behave correctly.** Agent correctness is out of scope.
 - **They do not show complete capture.** Completeness is 0.652, bounded by categories not yet captured.
-- **They do not show deterministic replay.** Mocked replay is offline with respect to models, not the network, and the evaluated build did not substitute tool responses. Since v0.105.0 recorded tool results are served on some supported surfaces (experimental), but RQ1 has not been re-measured on those releases.
+- **They do not show deterministic or offline replay.** The evaluated build served stored model responses only for OpenAI and Anthropic SDK calls and did not intercept tool calls, so a replay could reach a live model server or tool. These figures describe that build, not later releases.
 - **They do not show independent verification of Evidence Bundles.** That path is specified, and no independent verifier has exercised it.
 - **They do not show that a seal establishes truth.** A seal establishes that the capsule is unchanged since the key's holder signed it. A key custodian can sign a false capsule.
 - **They do not generalise across models, hardware or workloads.** One model family, one workload pattern, mixed hardware tiers that the paper never mixes within a table.
@@ -61,7 +63,8 @@ The posted v1 was checked against the code and the experiment records after it w
 
 | Topic | arXiv v1 | This post |
 |---|---|---|
-| Replay completion | 2 of 10 workloads completed | No clean completion: 2 of 10 exited within 300 s, both non-zero |
+| Live model calls during replay | None in 10 of 10 | Withdrawn: not established |
+| Replay completion | 2 of 10 workloads completed | None of 10: 2 ran no workload and exited non-zero, 8 were stopped at 300 s |
 | Tamper detection | 100% across 3 classes | 100% in the trust-layer suite; 3 of 8 end to end on v0.101.0, 8 of 8 on v0.106.1 |
 | Capture overhead | median −1.8%, mean +3.2% | median +1.9%, mean +9.9%. v1 timed the captured arm from the capsule's own duration, which leaves out start-up and sealing |
 | MCP capture | 100% of 430 | 430 of 430 completed, 430 of 470 attempted |
@@ -76,3 +79,5 @@ The v1 description of the replay modes, signing keys and bundle verification als
 - What each replay mode does and does not reuse: [replay modes](/docs/architecture/replay-modes/)
 - What a valid seal establishes, and what it does not: [sealing and verification](/docs/architecture/sealing-and-verification/)
 - Other research threads: [novafabric.ai/research](/research/)
+
+*Updated 2026-12-11: the replay (RQ1) result was corrected. The earlier text repeated v1's statement that no live model call was observed in 10 of 10 scenarios; the retained records do not support it.*

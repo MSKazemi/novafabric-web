@@ -53,10 +53,10 @@ The operating model is the same verb chain as before: **capture, seal, replay, d
 | forensic | no | Read-only inspection of the record |
 | semantic | no | Scores recorded responses by text similarity, not by meaning |
 | exact | no | An eligibility report |
-| mocked | yes | Re-runs the recorded command with model and MCP results served from the capsule |
+| mocked | yes | Re-runs the recorded command with model and MCP results on supported interfaces served from the capsule |
 | intervention | yes | Counterfactual replay (experimental) |
 
-Mocked replay fails closed. A call with no recorded response, an unmatched tool call or an unconsumed recorded response ends the replay with exit code 1 and a divergence record, and unsupported SDK surfaces are refused instead of approximated. The report lists what a replay does not cover. Network connections are reported, not blocked, and substituting tool results beyond MCP is experimental. See the [replay modes](/docs/architecture/replay-modes/) page for the current reference.
+Mocked replay fails closed on the calls it intercepts. A call with no recorded response, an unmatched tool call or an unconsumed recorded response ends the replay with exit code 1 and a divergence record, and unsupported OpenAI and Anthropic SDK surfaces are refused instead of approximated. This is not a blanket guarantee: in v0.107.0, other providers' SDKs and raw HTTP calls to a model API were not intercepted and ran live. Since v0.109.0, a strict replay refuses to start when the capsule records a model call it cannot serve. The report lists what a replay does not cover. Network connections are reported, not blocked, and substituting tool results beyond MCP is experimental. See the [replay modes](/docs/architecture/replay-modes/) page for the current reference.
 
 **Intact is not trusted.** The trust chapter separates what a signature, a timestamp and a log entry each establish. A signature alone shows possession of a key. The verifier reports a signer identity-trust level and says whether a timestamp token is anchored to a time authority you supplied or only intact. A capsule can verify as unchanged and still not be trusted. Sealing stays opt-in. See [sealing and verification](/docs/architecture/sealing-and-verification/).
 
@@ -79,3 +79,5 @@ The "honest limits" boxes are the point of the document. A few of them:
 - Source: [github.com/MSKazemi/novafabric](https://github.com/MSKazemi/novafabric)
 - The current documentation: [novafabric.ai/docs](/docs/)
 - More research: [novafabric.ai/research](/research/)
+
+*Updated 2026-12-11: the description of mocked replay was narrowed to the calls it intercepts.*
