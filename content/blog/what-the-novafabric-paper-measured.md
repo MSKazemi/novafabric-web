@@ -80,4 +80,4 @@ The v1 description of the replay modes, signing keys and bundle verification als
 - What a valid seal establishes, and what it does not: [sealing and verification](/docs/architecture/sealing-and-verification/)
 - Other research threads: [novafabric.ai/research](/research/)
 
-*Updated 2026-12-11: the replay (RQ1) result was corrected. The earlier text repeated v1's statement that no live model call was observed in 10 of 10 scenarios; the retained records do not support it.*
+*Updated 2026-12-13: the replay (RQ1) result was corrected. The earlier text repeated v1's statement that no live model call was observed in 10 of 10 scenarios; the retained records do not support it.*

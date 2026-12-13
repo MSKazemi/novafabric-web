@@ -68,10 +68,22 @@ const CLAIMS = [
   { re: /\bre-?executes?\s+deterministically\b/i, row: "Replay: mocked replay re-runs against recorded responses; not deterministic re-execution" },
   { re: /\btamper-proof\b/i, row: "Evidence Bundle: tamper-evident, not tamper-proof" },
   { re: /\bcatch(?:es)?\s+regressions\b/i, row: "CI gate: fails on any change" },
+  // arXiv v1 RQ1. The retained records do not support it: a page may quote the figure
+  // only next to the words that withdraw it.
+  { re: /\bno live[- ]model calls?\b[^.]{0,40}?\b10\s*(?:of|\/)\s*10\b/i, row: "replay: RQ1 result withdrawn", unless: /\bwithdrawn\b|\bdo(?:es)? not support\b/i },
   { re: /\bfive-layer\b/i, row: "Architecture: six domains (five planes is the ingestion path only)" },
   { re: /\bmulti-tenant\b/i, row: "Deployment: not multi-tenant", marketing: true },
   { re: /\bcommunity\s+examples?\b/i, row: "Capsule gallery: no third-party capsules yet", marketing: true },
 ];
+
+/**
+ * First occurrence of a banned claim that no `unless` wording nearby excuses. Every
+ * occurrence is looked at: an excused quotation must not hide a later bare assertion.
+ */
+const firstHit = (claim, text) =>
+  [...text.matchAll(new RegExp(claim.re, `${claim.re.flags}g`))].find(
+    (m) => !claim.unless?.test(text.slice(Math.max(0, m.index - 250), m.index + m[0].length + 250)),
+  );
 
 /** Visible text of a page: scripts, styles and tags removed, entities decoded. */
 const visibleText = (html) =>
@@ -163,7 +175,7 @@ for (const url of sitemap) {
   }
   for (const claim of CLAIMS) {
     if (claim.marketing && path.startsWith("/docs/")) continue;
-    const hit = claim.re.exec(page.text);
+    const hit = firstHit(claim, page.text);
     if (hit) fail(url, `says "${hit[0]}" — claim matrix row "${claim.row}"`);
   }
 }
@@ -206,7 +218,7 @@ for (const [name, required, marketing] of [["llms.txt", true, true], ["llms-full
   const text = readFileSync(file, "utf8");
   for (const claim of CLAIMS) {
     if (claim.marketing && !marketing) continue;
-    const hit = claim.re.exec(text);
+    const hit = firstHit(claim, text);
     if (hit) fail(`/${name}`, `says "${hit[0]}" — claim matrix row "${claim.row}"`);
   }
   const named = new Set([...text.matchAll(/https:\/\/novafabric\.ai\/docs\/[^\s)#"]*\//g)].map((m) => m[0]));

@@ -80,4 +80,4 @@ The "honest limits" boxes are the point of the document. A few of them:
 - The current documentation: [novafabric.ai/docs](/docs/)
 - More research: [novafabric.ai/research](/research/)
 
-*Updated 2026-12-11: the description of mocked replay was narrowed to the calls it intercepts.*
+*Updated 2026-12-13: the description of mocked replay was narrowed to the calls it intercepts.*

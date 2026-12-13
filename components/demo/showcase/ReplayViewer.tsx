@@ -87,7 +87,7 @@ const MODES: ModeMeta[] = [
     label: 'Mocked',
     available: true,
     guarantee: "Re-run the agent's Python process with the recorded OpenAI / Anthropic replies and MCP tool results served from the capsule.",
-    oneLiner: 'No live model call. Other tool calls still run live — this is not a sandbox.',
+    oneLiner: 'Those recorded replies are served, not requested again. Calls NovaFabric does not intercept, and other tools, run live — this is not a sandbox.',
     bannerTone: 'pending',
   },
   {

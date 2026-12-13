@@ -114,6 +114,13 @@ const seoFailures = {
   "Markdown twin names another canonical": ["front matter canonical", (f) => { f["docs/md/x.md"] = f["docs/md/x.md"].replace("/docs/x/", "/docs/z/"); }],
   "Markdown twin keeps a relative link": ['relative link "concepts.md"', (f) => { f["docs/md/x.md"] = twinFile("[c](concepts.md)"); }],
   "Markdown twin keeps a site-root link": ['relative link "/docs/y/"', (f) => { f["docs/md/x.md"] = twinFile("[y](/docs/y/)"); }],
+  "page asserts the withdrawn replay result": ["replay: RQ1 result withdrawn", (f) => {
+    f["a/index.html"] = page({ path: "/a/", body: '<h2 id="section">Section</h2><img src="/img.svg" alt=""/><p>No live model call observed in 10 of 10 scenarios.</p>' });
+  }],
+  "llms.txt asserts the withdrawn replay result as 10/10": ["replay: RQ1 result withdrawn", (f) => { f["llms.txt"] += "Mocked replay made no live model call, 10/10.\n"; }],
+  "a withdrawal far from the assertion does not excuse it": ["replay: RQ1 result withdrawn", (f) => {
+    f["llms.txt"] += `An older claim was withdrawn. ${"Unrelated filler. ".repeat(40)}No live model call observed in 10 of 10 scenarios.\n`;
+  }],
   "llms.txt leaves out a docs page": ["does not name 1 docs page", (f) => { f["llms.txt"] = "# Site\n"; }],
   "llms-full.txt is missing": ["/llms-full.txt", (f) => { f["llms-full.txt"] = null; }],
   "llms-full.txt claims tamper-proof": ["/llms-full.txt", (f) => { f["llms-full.txt"] += "NovaFabric is tamper-proof.\n"; }],
@@ -129,6 +136,13 @@ for (const [name, [message, mutate]] of Object.entries(seoFailures)) {
 test("check-seo allows technical 'multi-tenant' under /docs/", () => {
   const r = gate("check-seo.mjs", (f) => {
     f["docs/x/index.html"] = docsPage("<p>The multi-tenant nova server API.</p>");
+  });
+  assert.equal(r.code, 0, r.out);
+});
+
+test("check-seo allows the withdrawn replay result when the withdrawal is next to it", () => {
+  const r = gate("check-seo.mjs", (f) => {
+    f["llms.txt"] += "v1 reports no live model call in 10 of 10 replays. The retained records do not support that.\n";
   });
   assert.equal(r.code, 0, r.out);
 });
