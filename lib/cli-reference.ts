@@ -50,7 +50,7 @@ const GROUPS: Group[] = [
     // The command reference and the concept page link to each other: flags here,
     // what each mode reuses and runs live there.
     context:
-      "What each of the five modes reuses from the capsule, and what still runs live, is explained in [Replay modes for AI agent runs](/docs/architecture/replay-modes/).",
+      "`--mode` selects one of two replay modes, which re-run the workload, or three capsule checks, which execute nothing. What each reuses from the capsule, and what still runs live, is explained in [Replay modes for AI agent runs](/docs/architecture/replay-modes/).",
   },
   {
     slug: "query-search-drift",

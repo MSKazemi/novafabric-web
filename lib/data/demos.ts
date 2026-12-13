@@ -17,7 +17,7 @@ export const DEMOS = [
   {
     href: "/demo/replay/",
     title: "Replay & diff",
-    blurb: "What each of the five replay modes does and does not do, and a structural diff of two runs.",
+    blurb: "What the two replay modes and three capsule checks do and do not do, and a structural diff of two runs.",
   },
   {
     href: "/demo/lineage/",

@@ -11,7 +11,7 @@ import { VERSION_TAG } from "@/lib/version";
 export const metadata: Metadata = {
   title: "NovaFabric primitives: capsule, replay, lineage, evidence",
   description:
-    "The five NovaFabric primitives: Asset Registry, Run Capsule, Replay Engine, Lineage Graph and Evidence Bundle, plus the five replay modes.",
+    "NovaFabric's five primitives: Asset Registry, Run Capsule, Replay Engine, Lineage Graph, Evidence Bundle. Plus two replay modes and three capsule checks.",
   alternates: { canonical: "https://novafabric.ai/primitives/" },
   openGraph: {
     title: "NovaFabric primitives: Run Capsule, replay, lineage, evidence",
@@ -22,14 +22,15 @@ export const metadata: Metadata = {
   },
 };
 
-// What each replay mode does, as `nova replay --help` states it (v0.107.0). This
-// section absorbed the former /concepts/ page, which still has a redirect stub.
+// The `nova replay --mode` values, replay modes first, then capsule checks, as
+// docs/architecture/replay-modes.md in the product repo groups them. This section
+// absorbed the former /concepts/ page, which still has a redirect stub.
 const REPLAY_MODES: { mode: string; reruns: string; desc: string }[] = [
-  { mode: "forensic", reruns: "no", desc: "Read-only inspection of what the capsule recorded. Runs nothing; the audit mode." },
-  { mode: "mocked", reruns: "yes", desc: "Re-runs a Python workload and serves the recorded replies of supported model calls from the capsule (since v0.105.0: OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results). Other tool calls are not substituted: they run live." },
-  { mode: "semantic", reruns: "no", desc: "Scores how similar the capsule's recorded model responses are to each other (0.0–1.0). No judge model is called." },
-  { mode: "exact", reruns: "no", desc: "Reports whether a byte-exact re-run is possible (deterministic env.lock, seeds, no schema drift) and names every condition that fails." },
-  { mode: "intervention", reruns: "yes", desc: "Experimental. Substitutes one captured event, re-runs downstream under mocked semantics, and writes a counterfactual capsule you can diff." },
+  { mode: "mocked", reruns: "yes", desc: "Replay mode. Re-runs a Python workload and serves the recorded replies of supported model calls from the capsule (since v0.105.0: OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results). Other tool calls are not substituted: they run live." },
+  { mode: "intervention", reruns: "yes", desc: "Replay mode, experimental. Substitutes one captured event, re-runs downstream under mocked semantics, and writes a counterfactual capsule you can diff." },
+  { mode: "forensic", reruns: "no", desc: "Capsule check. Read-only inspection of what the capsule recorded; the one for audits." },
+  { mode: "exact", reruns: "no", desc: "Capsule check. Reports whether a byte-exact re-run is possible (deterministic env.lock, seeds, no schema drift) and names every condition that fails." },
+  { mode: "semantic", reruns: "no", desc: "Capsule check. Scores how similar the capsule's recorded model responses are to each other (0.0–1.0). No judge model is called." },
 ];
 
 const COMPOSITION_ORDER = [
@@ -93,14 +94,14 @@ export default function PrimitivesPage() {
         <section id="replay-modes" className="mt-20 scroll-mt-24">
           <SectionHeader
             number="03"
-            title="Five replay modes"
-            description="Each mode states what it reuses from the capsule and what runs live. You always know what was recorded and what was reconstructed."
+            title="Two replay modes, three capsule checks"
+            description="The replay modes re-run the workload; the capsule checks execute nothing. All five are selected with nova replay --mode."
           />
           <div className="overflow-x-auto max-w-4xl">
             <table className="w-full text-[14px] border-collapse">
               <thead>
                 <tr className="text-left text-ink">
-                  <th className="py-2 pr-4 border-b border-edge-2 font-semibold">Mode</th>
+                  <th className="py-2 pr-4 border-b border-edge-2 font-semibold">--mode</th>
                   <th className="py-2 pr-4 border-b border-edge-2 font-semibold whitespace-nowrap">Re-runs?</th>
                   <th className="py-2 border-b border-edge-2 font-semibold">What it does</th>
                 </tr>

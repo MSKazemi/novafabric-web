@@ -448,7 +448,7 @@ const SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = 
   "architecture/replay-modes": {
     title: "Replay modes for AI agent runs",
     description:
-      "The five NovaFabric replay modes (forensic, mocked, semantic, exact and experimental intervention): what each reuses from the capsule and what runs live.",
+      "Two NovaFabric replay modes (mocked, experimental intervention) re-run the workload; three capsule checks (forensic, exact, semantic) execute nothing.",
   },
   "architecture/run-capsule": {
     title: "What is a run capsule? Anatomy of an AI agent run record",
@@ -469,7 +469,7 @@ const SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = 
   },
   concepts: {
     description:
-      "NovaFabric concepts: Run Capsules, zero-code capture, the five replay modes, structural diff, lineage, the Asset Registry and how signed evidence is made.",
+      "NovaFabric concepts: Run Capsules, zero-code capture, replay and capsule checks, structural diff, lineage, the Asset Registry and signed evidence.",
   },
   "tutorials/why-novafabric": {
     description:

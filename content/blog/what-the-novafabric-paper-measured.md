@@ -68,7 +68,7 @@ The posted v1 was checked against the code and the experiment records after it w
 | Tamper detection | 100% across 3 classes | 100% in the trust-layer suite; 3 of 8 end to end on v0.101.0, 8 of 8 on v0.106.1 |
 | Capture overhead | median −1.8%, mean +3.2% | median +1.9%, mean +9.9%. v1 timed the captured arm from the capsule's own duration, which leaves out start-up and sealing |
 | MCP capture | 100% of 430 | 430 of 430 completed, 430 of 470 attempted |
-| Replay modes | A four-mode description | Five modes, and only mocked replay re-executes |
+| Replay modes | A four-mode description | Two replay modes that re-run the workload (`mocked`, experimental `intervention`) and three capsule checks that execute nothing |
 | Ingest service time | Three independent measurements, 130 ms | Two measurements; about 130 ms is implied by the 61.6 req/s ceiling, not measured |
 
 The v1 description of the replay modes, signing keys and bundle verification also contained mechanism errors, which the revision corrects. They are recorded in the paper's change log.
@@ -80,4 +80,4 @@ The v1 description of the replay modes, signing keys and bundle verification als
 - What a valid seal establishes, and what it does not: [sealing and verification](/docs/architecture/sealing-and-verification/)
 - Other research threads: [novafabric.ai/research](/research/)
 
-*Updated 2026-12-13: the replay (RQ1) result was corrected. The earlier text repeated v1's statement that no live model call was observed in 10 of 10 scenarios; the retained records do not support it.*
+*Updated 2026-12-13: the replay (RQ1) result was corrected. The earlier text repeated v1's statement that no live model call was observed in 10 of 10 scenarios; the retained records do not support it. The replay-mode row was also corrected: `intervention` re-runs the workload as well as `mocked`.*

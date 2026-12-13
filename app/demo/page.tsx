@@ -279,16 +279,17 @@ export default function DemoPage() {
 
         <Step n="03" title="Replay it" kind="works today">
           <p style={P}>
-            A replay inspects the capsule, or re-runs it with supported model calls served
-            from the recording, and writes a replay result. The experimental intervention
-            mode also writes a counterfactual capsule you can diff against the original.
-            There are five modes; what each one does is below.
+            <code style={{ fontFamily: "var(--font-code)" }}>nova replay</code> has two replay
+            modes, which re-run the workload with supported model calls served from the
+            recording, and three capsule checks, which execute nothing. Each writes a replay
+            result. The experimental intervention mode also writes a counterfactual capsule
+            you can diff against the original. What each one does is below.
           </p>
           <div style={{ overflowX: "auto", maxWidth: "680px", marginBottom: "18px" }}>
             <table style={{ borderCollapse: "collapse", fontSize: "13.5px", width: "100%" }}>
               <thead>
                 <tr>
-                  {["Mode", "Re-runs the command?", "Best for"].map((h) => (
+                  {["--mode", "Re-runs the command?", "Best for"].map((h) => (
                     <th
                       key={h}
                       style={{
@@ -307,11 +308,11 @@ export default function DemoPage() {
               </thead>
               <tbody style={{ color: "var(--color-muted)" }}>
                 {[
-                  ["forensic", "no — read-only", "Audit and post-incident inspection"],
-                  ["mocked", "yes — supported OpenAI / Anthropic replies served from the capsule; tools run live", "CI and regression testing"],
-                  ["semantic", "no — scores the recorded model responses", "Remote LLMs that drift"],
-                  ["exact", "no — reports whether a byte-exact re-run is possible", "Local / on-prem models"],
-                  ["intervention (experimental)", "yes — one captured event substituted", "Counterfactual root-cause"],
+                  ["mocked", "yes (replay mode) — supported OpenAI / Anthropic replies and MCP results served from the capsule; other tools run live", "CI and regression testing"],
+                  ["intervention (experimental)", "yes (replay mode) — one captured event substituted", "Counterfactual root-cause"],
+                  ["forensic", "no (capsule check) — read-only", "Audit and post-incident inspection"],
+                  ["exact", "no (capsule check) — reports whether a byte-exact re-run is possible", "Local / on-prem models"],
+                  ["semantic", "no (capsule check) — scores the recorded model responses", "Remote LLMs that drift"],
                 ].map(([mode, net, use]) => (
                   <tr key={mode}>
                     <td style={{ padding: "8px 12px", borderBottom: "1px solid var(--color-edge)" }}>
@@ -338,8 +339,8 @@ export default function DemoPage() {
               NovaFabric does <em>not</em> claim byte-exact replay of remote LLM calls.
               That needs a deterministic environment and a per-call seed — realistic for a
               local model, not for a hosted endpoint that can change under you. For remote
-              models that drift, <code style={{ fontFamily: "var(--font-code)" }}>semantic</code>{" "}
-              mode scores how similar the recorded responses are on a 0.0–1.0 scale. If you have seen
+              models that drift, the <code style={{ fontFamily: "var(--font-code)" }}>semantic</code>{" "}
+              check scores how similar the recorded responses are on a 0.0–1.0 scale. If you have seen
               &ldquo;deterministic replay&rdquo; advertised for hosted models, this is what
               the honest version of that claim looks like.
             </p>

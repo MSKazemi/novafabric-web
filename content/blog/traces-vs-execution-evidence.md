@@ -45,12 +45,14 @@ sharing it.
 ### Replay is a different job from tracing
 
 Because the capsule keeps the recorded model responses, a run can be replayed from it.
-There are [five replay modes](/docs/architecture/replay-modes/); `intervention` is
-experimental. In mocked replay, NovaFabric serves the recorded replies to synchronous,
+There are [two replay modes and three capsule checks](/docs/architecture/replay-modes/).
+The replay modes, `mocked` and the experimental `intervention`, re-run the workload; the
+checks, `forensic`, `exact` and `semantic`, execute nothing.
+In mocked replay, NovaFabric serves the recorded replies to synchronous,
 non-streaming OpenAI chat completions and Anthropic messages calls (v0.104.0), so those
 calls reach no live model. Tools still run live.
 This is not deterministic replay of an arbitrary agent, and it is not an offline re-run
-of one. The replay page states exactly what each mode reuses and what it does not.
+of one. The replay page states exactly what each one reuses and what it does not.
 
 ### What sealing adds, and what it does not
 
@@ -122,4 +124,5 @@ freeze. To try it, start with [Getting Started](/docs/getting-started/).
 ---
 
 *Updated 2026-10-09: the secret scanner's coverage and the calls mocked replay serves now
-name exactly what v0.104.0 does.*
+name exactly what v0.104.0 does. Updated 2026-12-13: the three modes that execute nothing
+are now called capsule checks, not replay modes.*

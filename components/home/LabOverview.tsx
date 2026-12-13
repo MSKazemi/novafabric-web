@@ -58,7 +58,7 @@ const LAB_PAGES = [
   {
     label: "replay modes",
     href: "/docs/architecture/replay-modes/",
-    desc: "The five replay modes, and exactly what each one reuses and what it runs live.",
+    desc: "Two replay modes that re-run the workload, three capsule checks that execute nothing, and exactly what each one reuses.",
     icon: "↻",
   },
   {

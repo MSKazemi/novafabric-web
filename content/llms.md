@@ -18,7 +18,7 @@ If you are looking for a way to **debug agent runs**, **replay an AI-agent execu
 - [Install](https://novafabric.ai/install/) — `pip install novafabric` (Python 3.12+), then capture, validate, replay and diff a first run
 - [Demo](https://novafabric.ai/demo/) — guided tour plus in-browser demos of each primitive: [Run Capsule](https://novafabric.ai/demo/capsule/) (schema check), [replay & diff](https://novafabric.ai/demo/replay/), [lineage](https://novafabric.ai/demo/lineage/), [asset registry](https://novafabric.ai/demo/registry/), [Evidence Bundle](https://novafabric.ai/demo/evidence/) (real Ed25519 verification)
 - [Spec](https://novafabric.ai/spec/) — the JSON Schemas (2020-12) an installed CLI validates against; pre-1.0, not frozen
-- [Primitives](https://novafabric.ai/primitives/) — The five core building blocks: Asset Registry, Run Capsule, Replay Engine, Lineage Graph, Evidence Bundle (cryptographic sealing / NovaSeal is part of the Evidence Bundle, not a sixth primitive), the five replay modes, and why NovaFabric is self-hosted and CLI-first
+- [Primitives](https://novafabric.ai/primitives/) — The five core building blocks: Asset Registry, Run Capsule, Replay Engine, Lineage Graph, Evidence Bundle (cryptographic sealing / NovaSeal is part of the Evidence Bundle, not a sixth primitive), the two replay modes and three capsule checks, and why NovaFabric is self-hosted and CLI-first
 - [Architecture](https://novafabric.ai/architecture/) — How NovaFabric works: capture, seal, replay, diff and audit across six subsystem domains; the Run Capsule format scales to clusters
 - [Research](https://novafabric.ai/research/) — Publications and open problems in AI-agent replay, reproducibility, provenance, and evidence infrastructure
 - [Paper: NovaFabric: Tamper-Evident, Replayable Evidence for Autonomous AI Agent Runs](https://arxiv.org/abs/2609.12582) — arXiv:2609.12582 (2026): design, threat model and evaluation
@@ -38,7 +38,7 @@ AI agents are non-deterministic: model weights change, API behavior drifts, and 
 - [Concepts](https://novafabric.ai/docs/concepts/) — the model behind capsules, replay, and lineage
 - [CLI reference](https://novafabric.ai/docs/cli-reference/) — every `nova` command and flag
 - [What is a Run Capsule?](https://novafabric.ai/docs/architecture/run-capsule/) — the portable execution-evidence artifact: files, manifest, digests
-- [Replay modes](https://novafabric.ai/docs/architecture/replay-modes/) — what each of the five modes reuses and what runs live
+- [Replay modes](https://novafabric.ai/docs/architecture/replay-modes/) — the two replay modes that re-run the workload, the three capsule checks that execute nothing, and what each reuses
 - [Traces vs execution evidence](https://novafabric.ai/blog/traces-vs-execution-evidence/) — what traces leave behind, and what sealing does and does not establish
 - [Find where two AI agent runs diverged](https://novafabric.ai/blog/find-where-two-agent-runs-diverged/) — capture two runs, pair their model calls with `nova diff`, and fail CI on any structural change
 - [How capture works](https://novafabric.ai/docs/tutorials/how-capture-works/) — zero-code-change hooks and transparent proxies
@@ -53,7 +53,7 @@ AI agents are non-deterministic: model weights change, API behavior drifts, and 
 NovaFabric wraps any command without code changes. Model calls are captured automatically for Python workloads; for other clients, `nova api-proxy` records them. Capsules are written to `~/.novafabric/capsules/<run-id>/`, and `replay`, `diff` and `validate` accept the run id that `nova capture` prints:
 
 - `nova capture python my_agent.py` — capture a run as a portable Run Capsule (the environment, plus the model calls and tool invocations capture can see)
-- `nova replay <run-id> --mode forensic` — read-only inspection; `--mode mocked` re-runs a Python workload and serves the capsule's recorded model responses to supported calls (OpenAI Chat Completions and Responses API, Anthropic messages; sync or async, streamed or not, since v0.105.0) and recorded MCP tool results; other tools run live, and a replay that diverges from the recording fails
+- `nova replay <run-id> --mode forensic` — a capsule check: read-only inspection that executes nothing; `--mode mocked` re-runs a Python workload and serves the capsule's recorded model responses to supported calls (OpenAI Chat Completions and Responses API, Anthropic messages; sync or async, streamed or not, since v0.105.0) and recorded MCP tool results; other tools run live, and a replay that diverges from the recording fails
 - `nova validate <run-id>` — validate a capsule against the Run Capsule JSON schemas
 - `nova diff <run-a> <run-b>` — structural comparison of two capsules; `--assert-no-regressions` exits 1 on any structural change
 - `nova verify ~/.novafabric/capsules/<run-id>/` — verify a sealed capsule's signature, timestamp and Merkle-log inclusion; needs only the capsule, works offline
@@ -75,7 +75,7 @@ Capture works via CLI wrapping, an SDK decorator, an API/MCP proxy, and OpenTele
 ## Key concepts
 
 - **Run Capsule** — NovaFabric Run Capsule: a portable execution-evidence artifact you own. A self-contained record of a single AI-agent execution: the model calls and tool invocations captured, environment snapshot, inputs, and outputs
-- **Replay Engine** — Five modes: `forensic` (read-only inspection), `mocked` (re-run a Python workload against recorded model responses on supported API paths; tools run live), `semantic` and `exact` (do not re-run; they score recorded responses / report whether a byte-exact re-run is possible), and experimental `intervention`. Remote model calls are not replayed bit-for-bit
+- **Replay Engine** — Two replay modes re-run the workload: `mocked` (re-run a Python workload against recorded model responses on supported API paths and recorded MCP tool results; other tools run live) and experimental `intervention`. Three capsule checks execute nothing: `forensic` (read-only inspection), `exact` (reports whether a byte-exact re-run is possible) and `semantic` (scores how similar the recorded responses are). All are selected with `nova replay --mode`. Remote model calls are not replayed bit-for-bit
 - **Lineage Graph** — Track causal relationships between agent runs, assets, and decisions (SQLite today; KuzuDB backend benchmarked to 10M edges)
 - **Evidence Bundle** — A signed, self-contained export of a run's evidence (in-toto DSSE attestations, optional RFC 3161 timestamps), verifiable offline with an ed25519 verifier. Built with `nova export-evidence`; signed with your local Ed25519 key. Opt-in capsule sealing (NovaSeal) belongs to this primitive rather than being a sixth one.
 - **Asset Registry** — Versioned registry for models, datasets, prompts, and agent configs
@@ -86,7 +86,7 @@ Capture works via CLI wrapping, an SDK decorator, an API/MCP proxy, and OpenTele
 A: Wrap it with `nova capture`. NovaFabric records the model calls and tool invocations it can see as a portable Run Capsule — no code changes for Python workloads, `nova api-proxy` for other clients — then lets you inspect, replay, diff, and audit it locally. This is an after-the-fact record, not a live monitoring feed.
 
 **Q: Can I replay an AI-agent run to debug it?**
-A: Yes, within limits. Forensic mode is read-only inspection. Mocked mode re-runs a Python workload and serves recorded model responses from the capsule. Since v0.105.0 that covers OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results; a replay that diverges from the recording fails instead of continuing. Other tool calls still run live and may have side effects (in v0.104.0 and earlier only synchronous, non-streaming OpenAI chat completions and Anthropic messages were served, and every tool ran live). NovaFabric does not claim bit-for-bit replay of remote models.
+A: Yes, within limits. The forensic capsule check is read-only inspection and executes nothing. Mocked mode re-runs a Python workload and serves recorded model responses from the capsule. Since v0.105.0 that covers OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results; a replay that diverges from the recording fails instead of continuing. Other tool calls still run live and may have side effects (in v0.104.0 and earlier only synchronous, non-streaming OpenAI chat completions and Anthropic messages were served, and every tool ran live). NovaFabric does not claim bit-for-bit replay of remote models.
 
 **Q: Is it local-first and open source?**
 A: Yes. Capsules live on your machine in an open, human-readable format with no vendor lock-in. NovaFabric is open source (Apache-2.0). It is pre-1.0 — `pip install novafabric`, then capture, replay and diff work today; the format is not yet frozen.

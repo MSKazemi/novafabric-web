@@ -71,17 +71,10 @@ interface ModeMeta {
 }
 
 // Mirrors src/novafabric/replay/_engine.py and `nova replay --help` (v0.107.0). Only `mocked`
-// and `intervention` re-run anything; only recorded MCP and declared tool results are served
-// from the capsule, every other tool call runs live.
+// and `intervention` re-run anything (the replay modes); `forensic`, `exact` and `semantic`
+// are capsule checks and are listed after them. Only recorded MCP and declared tool results
+// are served from the capsule, every other tool call runs live.
 const MODES: ModeMeta[] = [
-  {
-    value: 'forensic',
-    label: 'Forensic',
-    available: true,
-    guarantee: 'No re-execution. Read-only inspection of what the capsule recorded.',
-    oneLiner: 'The audit mode.',
-    bannerTone: 'success',
-  },
   {
     value: 'mocked',
     label: 'Mocked',
@@ -91,11 +84,19 @@ const MODES: ModeMeta[] = [
     bannerTone: 'pending',
   },
   {
-    value: 'semantic',
-    label: 'Semantic',
+    value: 'intervention',
+    label: 'Intervention',
     available: true,
-    guarantee: "No re-execution. Scores how similar the capsule's recorded model responses are to each other.",
-    oneLiner: 'A consistency check on one run. To compare two runs, use nova diff.',
+    guarantee: 'Experimental. Re-runs a counterfactual with one recorded event changed, and writes it as a new capsule.',
+    oneLiner: '"What if this reply had been different?"',
+    bannerTone: 'pending',
+  },
+  {
+    value: 'forensic',
+    label: 'Forensic',
+    available: true,
+    guarantee: 'No re-execution. Read-only inspection of what the capsule recorded.',
+    oneLiner: 'The audit check.',
     bannerTone: 'success',
   },
   {
@@ -107,12 +108,12 @@ const MODES: ModeMeta[] = [
     bannerTone: 'muted',
   },
   {
-    value: 'intervention',
-    label: 'Intervention',
+    value: 'semantic',
+    label: 'Semantic',
     available: true,
-    guarantee: 'Experimental. Re-runs a counterfactual with one recorded event changed, and writes it as a new capsule.',
-    oneLiner: '"What if this reply had been different?"',
-    bannerTone: 'pending',
+    guarantee: "No re-execution. Scores how similar the capsule's recorded model responses are to each other.",
+    oneLiner: 'A consistency check on one run. To compare two runs, use nova diff.',
+    bannerTone: 'success',
   },
 ];
 
@@ -122,8 +123,12 @@ export default function ReplayViewer() {
 
   return (
     <div>
+      <p className="mb-3 text-sm text-[var(--color-text-muted)]">
+        Replay modes re-run the workload: Mocked, Intervention. Capsule checks execute nothing: Forensic, Exact,
+        Semantic.
+      </p>
       {/* Mode tab strip */}
-      <div role="tablist" aria-label="Replay modes" className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-sunken)] p-1">
+      <div role="tablist" aria-label="Replay modes and capsule checks" className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-sunken)] p-1">
         {MODES.map((m) => (
           <button
             key={m.value}

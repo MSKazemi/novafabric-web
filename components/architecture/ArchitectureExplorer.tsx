@@ -130,10 +130,10 @@ const C: Record<string, Comp> = {
   },
   /* ── Analyze ── */
   replay: {
-    icon: "🔄", domain: "analyze", title: "Replay Engine", sub: "5 modes", ver: "v0.3",
-    tag: "Replays or inspects a captured capsule in five modes — forensic, mocked, semantic, exact, and experimental intervention.",
+    icon: "🔄", domain: "analyze", title: "Replay Engine", sub: "2 modes, 3 checks", ver: "v0.3",
+    tag: "Replays a captured capsule (mocked, experimental intervention) or checks it without executing anything (forensic, exact, semantic).",
     connects: ["capsule", "policy", "diff"],
-    summary: "ReplayEngine loads the capsule, checks environment compatibility, evaluates per-tool policy, and runs one of five modes. 'mocked' re-executes the subprocess, serving recorded responses to supported OpenAI / Anthropic calls from the capsule while tool calls run live; 'intervention' (experimental) re-runs a counterfactual; the others are non-executing analyses.",
+    summary: "ReplayEngine loads the capsule, checks environment compatibility, evaluates per-tool policy, and runs the selected --mode. Two replay modes re-run the workload: 'mocked' re-executes the subprocess, serving recorded responses to supported OpenAI / Anthropic calls and MCP tool results from the capsule while other tool calls run live; 'intervention' (experimental) re-runs a counterfactual. Three capsule checks (forensic, exact, semantic) execute nothing.",
     subs: [["ReplayEngine", "orchestrator"], ["ReplayFlags", "safety ladder: readonly → mutating → external"], ["PolicyEvaluator", "per-tool OPA decisions"], ["MockModelDispatcher", "serves LLM calls from cache"], ["EnvironmentResolver", "env compatibility check"]],
     cli: ["nova replay <capsule> --mode forensic", "nova replay <capsule> --mode mocked"],
     io: { in: "Run Capsule", out: "ReplayResult" },

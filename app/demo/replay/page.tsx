@@ -7,7 +7,7 @@ const PATH = "/demo/replay/";
 export const metadata: Metadata = demoMetadata(
   PATH,
   "Replay modes and structural diff — NovaFabric demo",
-  "What each of the five NovaFabric replay modes does (intervention is experimental; tools run live in mocked replay), plus a structural diff of two runs.",
+  "NovaFabric's two replay modes (intervention is experimental) and three capsule checks, which execute nothing, plus a structural diff of two runs.",
 );
 
 export default function ReplayDemoPage() {
@@ -16,7 +16,7 @@ export default function ReplayDemoPage() {
       path={PATH}
       name="Replay & diff"
       title="Replay & structural diff"
-      subtitle="Pick a replay mode and read what it guarantees. Below, a structural diff of two runs of the same agent with a different prompt version and a different output."
+      subtitle="Pick a replay mode or a capsule check and read what it guarantees. Below, a structural diff of two runs of the same agent with a different prompt version and a different output."
       cli={[
         "nova replay <run-id> --mode forensic",
         "nova replay <run-id> --mode mocked",

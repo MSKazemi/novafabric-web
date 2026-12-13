@@ -26,9 +26,9 @@ export const PRIMITIVES: Primitive[] = [
   {
     id: "03",
     name: "Replay Engine",
-    tagline: "Five modes, each with a stated guarantee.",
+    tagline: "Two replay modes, three capsule checks.",
     description:
-      "Forensic mode is read-only inspection. Mocked mode re-runs the command and serves the recorded replies of supported OpenAI and Anthropic calls from the capsule; tool calls run live. Semantic and exact do not re-run: they score the recorded responses and report whether a byte-exact re-run is possible. Intervention is experimental. --dry-run reports what would execute without running it.",
+      "Two replay modes re-run the workload: mocked, which serves the recorded replies of supported OpenAI and Anthropic calls and MCP tool results from the capsule while other tools run live, and intervention (experimental). Three capsule checks execute nothing: forensic inspects the capsule, exact reports whether a byte-exact re-run is possible, semantic scores the recorded responses. --dry-run reports what would execute without running it.",
     command: "nova replay <run-id> --mode forensic",
     icon: "↺",
     shipped: true,

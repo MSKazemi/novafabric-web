@@ -5,15 +5,16 @@ import CountUp from "@/components/ui/CountUp";
  * "System at a glance" — an enterprise credibility + full-capability band.
  *
  * Metrics are the real repo's scale, counted against the product tree on
- * 2026-10-08: five replay modes (forensic, mocked, semantic, exact, experimental
- * intervention), 281 ADRs, 1,040 test files, 83 top-level subpackages, and the 11
- * framework adapters the claim matrix allows ("8" is listed there as not safe).
+ * 2026-10-08: two replay modes (mocked, experimental intervention) and three
+ * capsule checks (forensic, exact, semantic), 281 ADRs, 1,040 test files, 83
+ * top-level subpackages, and the 11 framework adapters the claim matrix allows
+ * ("8" is listed there as not safe).
  * The six domains (Capture · Evidence · Analyze · Trust · Govern · Serve) match
  * the NovaFabric architecture overview and the /architecture explorer.
  */
 
 const METRICS: { value: string; label: string }[] = [
-  { value: "5", label: "replay modes" },
+  { value: "2", label: "replay modes, plus 3 capsule checks" },
   { value: "280+", label: "decision records" },
   { value: "1,000+", label: "test files" },
   { value: "83", label: "subpackages" },

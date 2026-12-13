@@ -63,7 +63,7 @@ const faqSchema = {
       name: "Can you replay an AI-agent execution for debugging?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. `nova replay` has five modes. Forensic mode is read-only inspection. Mocked mode re-runs a Python workload and serves recorded model responses from the capsule for supported calls (since v0.105.0, OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results); other tool calls still run live. Semantic and exact modes do not re-run anything: they score the recorded responses and report whether a byte-exact re-run is possible. Intervention mode is experimental.",
+        text: "Yes. `nova replay` has two replay modes that re-run the workload and three capsule checks that execute nothing. Mocked mode re-runs a Python workload and serves recorded model responses from the capsule for supported calls (since v0.105.0, OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results); other tool calls still run live. Intervention mode, the other replay mode, is experimental. The checks only read the capsule: forensic inspects it, exact reports whether a byte-exact re-run is possible, and semantic scores how similar the recorded responses are.",
       },
     },
     {
@@ -108,7 +108,7 @@ const COMMANDS = [
   },
   {
     cmd: "nova replay <run-id> --mode forensic",
-    desc: "Replay a capsule. Forensic mode is read-only. Mocked mode re-runs the command against the recorded responses of supported OpenAI and Anthropic calls; tools run live.",
+    desc: "Check or replay a capsule. The forensic check is read-only and executes nothing. Mocked replay re-runs the command against the recorded responses of supported OpenAI and Anthropic calls and MCP tools; other tools run live.",
   },
   {
     cmd: "nova diff <run-a> <run-b>",
@@ -398,44 +398,50 @@ export default function NovafabricPage() {
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "48px" }}>
               <span className="font-code" style={{ color: "var(--color-amber)", fontSize: "11px", letterSpacing: "0.1em" }}>03/</span>
               <div style={{ height: "1px", width: "40px", backgroundColor: "var(--color-edge-2)" }} />
-              <span className="font-code" style={{ color: "var(--color-faint)", fontSize: "11px", letterSpacing: "0.08em" }}>replay modes</span>
+              <span className="font-code" style={{ color: "var(--color-faint)", fontSize: "11px", letterSpacing: "0.08em" }}>replay modes and capsule checks</span>
             </div>
 
-            <h2 className="font-display" style={{ fontSize: "clamp(28px, 3.5vw, 44px)", fontStyle: "italic", color: "var(--color-ink)", lineHeight: 1.1, marginBottom: "40px" }}>
-              Five ways to replay.
+            <h2 className="font-display" style={{ fontSize: "clamp(28px, 3.5vw, 44px)", fontStyle: "italic", color: "var(--color-ink)", lineHeight: 1.1, marginBottom: "20px" }}>
+              Two ways to replay, three ways to check.
             </h2>
+            <p style={{ fontSize: "15px", color: "var(--color-muted)", lineHeight: 1.7, maxWidth: "640px", marginBottom: "40px" }}>
+              <code className="font-code">mocked</code> and <code className="font-code">intervention</code> re-run the
+              workload. <code className="font-code">forensic</code>, <code className="font-code">exact</code> and{" "}
+              <code className="font-code">semantic</code> read the capsule and execute nothing. All five are selected
+              with <code className="font-code">--mode</code>.
+            </p>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "16px" }} className="replay-grid">
               {[
                 {
-                  mode: "forensic",
-                  cmd: "nova replay --mode forensic",
-                  desc: "Read-only. Inspects the capsule and runs nothing. Safe for debugging, auditing, and post-incident investigation.",
-                  color: "var(--color-jade)",
-                },
-                {
-                  mode: "mocked",
+                  mode: "mocked · replay mode",
                   cmd: "nova replay --mode mocked",
                   desc: "Re-runs a Python workload and serves recorded model responses from the capsule. Since v0.105.0 that covers OpenAI Chat Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus recorded MCP tool results. Other tool calls run live, so they may have side effects.",
                   color: "var(--color-amber)",
                 },
                 {
-                  mode: "semantic",
-                  cmd: "nova replay --mode semantic",
-                  desc: "Does not re-run. Scores how similar the capsule's recorded model responses are to each other (0.0–1.0).",
-                  color: "var(--hue-blue)",
+                  mode: "intervention · replay mode, experimental",
+                  cmd: "nova replay --mode intervention",
+                  desc: "Substitute one captured event, re-run downstream under mocked semantics, and record whether the outcome changes. Emits a diffable counterfactual capsule.",
+                  color: "var(--color-faint)",
                 },
                 {
-                  mode: "exact",
+                  mode: "forensic · capsule check",
+                  cmd: "nova replay --mode forensic",
+                  desc: "Read-only. Inspects the capsule and runs nothing. Safe for debugging, auditing, and post-incident investigation.",
+                  color: "var(--color-jade)",
+                },
+                {
+                  mode: "exact · capsule check",
                   cmd: "nova replay --mode exact",
                   desc: "Does not re-run. Reports whether a byte-exact re-run is possible: deterministic environment, seeds, no schema drift. Not available for remote models that can change under you.",
                   color: "var(--hue-violet)",
                 },
                 {
-                  mode: "intervention · experimental",
-                  cmd: "nova replay --mode intervention",
-                  desc: "Substitute one captured event, re-run downstream under mocked semantics, and record whether the outcome changes. Emits a diffable counterfactual capsule.",
-                  color: "var(--color-faint)",
+                  mode: "semantic · capsule check",
+                  cmd: "nova replay --mode semantic",
+                  desc: "Does not re-run. Scores how similar the capsule's recorded model responses are to each other (0.0–1.0).",
+                  color: "var(--hue-blue)",
                 },
               ].map(({ mode, cmd, desc, color }) => (
                 <div
@@ -471,7 +477,7 @@ export default function NovafabricPage() {
             </div>
             <p style={{ marginTop: "32px" }}>
               <Link href="/docs/architecture/replay-modes/" style={{ fontFamily: "var(--font-code), monospace", fontSize: "13px", color: "var(--color-amber)", textDecoration: "none" }}>
-                Replay modes in depth: what each one reuses and what runs live →
+                Replay modes and capsule checks in depth: what each one reuses and what runs live →
               </Link>
             </p>
           </div>

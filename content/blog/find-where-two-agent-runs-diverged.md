@@ -242,7 +242,7 @@ itself ran live and wrote the file again; only the model reply came from the cap
 
 ### Next
 
-- [Replay modes](/docs/architecture/replay-modes/): all five modes and what each runs
+- [Replay modes](/docs/architecture/replay-modes/): the two replay modes, the three capsule checks, and what each runs
 - [`nova replay` and `nova diff` reference](/docs/cli-reference/replay-and-diff/)
 - [What a Run Capsule contains](/docs/architecture/run-capsule/)
 - [Install NovaFabric](/install/)

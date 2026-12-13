@@ -145,17 +145,19 @@ export default function InstallPage() {
             ]}
           />
           <p className={`${P} mt-5 mb-0`}>
-            Forensic replay is read-only: it inspects the capsule and runs nothing. Mocked replay re-runs the
+            The forensic check is read-only: it inspects the capsule and runs nothing. Mocked replay re-runs the
             command and serves the recorded replies of supported model calls from the capsule (OpenAI Chat
             Completions and Responses API calls and Anthropic messages, sync or async, streamed or not, plus
             recorded MCP tool results, since v0.105.0), but{" "}
             <strong className="text-ink">other tool calls still run live</strong>. Use{" "}
             <code className={CODE}>nova replay --dry-run &lt;run-id&gt;</code> to see what would execute first.
-            The{" "}
+            The docs describe the{" "}
             <Link href="/docs/architecture/replay-modes/" className="text-amber">
-              five replay modes
-            </Link>{" "}
-            are described in the docs; <code className={CODE}>intervention</code> is experimental. Every flag
+              two replay modes and three capsule checks
+            </Link>
+            : <code className={CODE}>mocked</code> and <code className={CODE}>intervention</code> (experimental) re-run
+            the workload; <code className={CODE}>forensic</code>, <code className={CODE}>exact</code> and{" "}
+            <code className={CODE}>semantic</code> execute nothing. Every flag
             of <code className={CODE}>nova replay</code> and <code className={CODE}>nova diff</code> is in the{" "}
             <Link href="/docs/cli-reference/replay-and-diff/" className="text-amber">
               replay and diff command reference

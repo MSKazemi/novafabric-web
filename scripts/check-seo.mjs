@@ -54,7 +54,9 @@ const MAX_DESCRIPTION = 160;
  * server` API) rather than as a claim.
  */
 const CLAIMS = [
-  { re: /\b(?:4|four|3|three)\s+(?:replay\s+modes|ways\s+to\s+replay)\b/i, row: "Replay: five modes" },
+  { re: /\b(?:4|four|3|three)\s+(?:replay\s+modes|ways\s+to\s+replay)\b/i, row: "Replay: two replay modes and three capsule checks" },
+  // Marketing only: the product's docs/concepts.md still says "five replay modes".
+  { re: /\b(?:5|five)\s+(?:(?:replay\s+)?modes|ways\s+to\s+replay)\b/i, row: "Replay: two replay modes and three capsule checks", marketing: true },
   { re: /\b(?:8|eight|13|thirteen)\s+(?:framework\s+)?(?:adapters|drop-in\s+wrappers)\b/i, row: "Adapters: 11, experimental" },
   { re: /proof\s+that\s+no\s+secrets|secret-redacted\s+capsules?/i, row: "Secret scanning: secret-scanned, not proof of absence" },
   // The four below mirror BANNED in the product's tests/docs/test_public_claims_match_the_code.py

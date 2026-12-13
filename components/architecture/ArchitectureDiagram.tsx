@@ -61,7 +61,7 @@ const LAYERS: ArchLayer[] = [
     techStack: ["NovaSeal verification", "Replay Engine", "Audit dashboard"],
     cliCommand: "nova replay <run-id> --mode forensic",
     description:
-      "The global query plane exposes replay, audit, and verification across all evidence. Any capsule can be inspected or replayed in any of the five replay modes (intervention is experimental) for debugging or audit input.",
+      "The global query plane exposes replay, audit, and verification across all evidence. A capsule can be checked without executing anything (forensic, exact, semantic), and one that records a command can be replayed (mocked, or experimental intervention) for debugging.",
   },
 ];
 

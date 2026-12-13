@@ -46,9 +46,9 @@ The operating model is the same verb chain as before: **capture, seal, replay, d
 
 ## Contracts worth reading closely
 
-**Replay is a contract, not a button.** Hosted models drift, so the report does not claim byte-exact replay of remote model calls. It lists five modes and says for each whether it re-executes anything:
+**Replay is a contract, not a button.** Hosted models drift, so the report does not claim byte-exact replay of remote model calls. For each `nova replay --mode` value it says whether anything is re-executed. There are two replay modes, which re-run the workload, and three capsule checks, which execute nothing:
 
-| Mode | Re-executes? | What it guarantees |
+| `--mode` | Re-executes? | What it guarantees |
 |---|---|---|
 | forensic | no | Read-only inspection of the record |
 | semantic | no | Scores recorded responses by text similarity, not by meaning |
@@ -68,7 +68,7 @@ The "honest limits" boxes are the point of the document. A few of them:
 
 - It is **not** an orchestrator or scheduler, a training platform, an inference server, an LLM gateway, a hosted service or a real-time monitoring product.
 - It produces evidence for compliance processes and never claims that an export is compliance. The regulatory exporters are experimental.
-- Semantic replay compares text with a string-similarity measure. It does not judge meaning.
+- The semantic check compares text with a string-similarity measure. It does not judge meaning.
 - Capture overhead has a fixed cost that does not shrink with workload size. The report explains how its two published capture numbers differ by an order of magnitude and both are correct, and each number carries a status: gated in CI, measured on stated hardware, or a target.
 - The project is pre-1.0. Freezing the capsule format is the stated next step.
 
@@ -80,4 +80,4 @@ The "honest limits" boxes are the point of the document. A few of them:
 - The current documentation: [novafabric.ai/docs](/docs/)
 - More research: [novafabric.ai/research](/research/)
 
-*Updated 2026-12-13: the description of mocked replay was narrowed to the calls it intercepts.*
+*Updated 2026-12-13: the description of mocked replay was narrowed to the calls it intercepts, and the three modes that execute nothing are now called capsule checks.*
