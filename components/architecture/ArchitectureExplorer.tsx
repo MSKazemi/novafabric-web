@@ -255,10 +255,10 @@ const C: Record<string, Comp> = {
   /* ── Storage ── */
   storage: {
     icon: "💾", domain: "storage", title: "Storage Layer", sub: "polyglot persistence", ver: "v0.1 / v0.7",
-    tag: "One protocol, many backends: SQLite locally, Postgres in server mode, S3/Azure/GCS WORM for compliance.",
+    tag: "One protocol, many backends: SQLite locally, Postgres in server mode, S3/Azure/GCS object-lock adapters.",
     connects: ["capsule", "lineage", "kg", "registry", "trust", "server", "evfabric"],
-    summary: "StorageBackend and MetadataStore protocols abstract the local↔server switch. SQLite (WAL) is the local default; Postgres 16 with RLS + PgBouncer backs server mode; WORM adapters (S3 Object Lock, Azure immutable, GCS Bucket Lock) hold sealed evidence; DuckDB and KuzuDB serve analytics and graphs.",
-    subs: [["SQLite backend", "local default, WAL mode"], ["Postgres backend", "server-mode, RLS, JSONB"], ["MetadataStore", "query_runs / store_run / append_audit"], ["S3 / Azure / GCS WORM", "write-once compliance storage"], ["DuckDB", "in-process analytics, Parquet export"], ["Migration kit", "SQLite ↔ Postgres"]],
+    summary: "StorageBackend and MetadataStore protocols abstract the local↔server switch. SQLite (WAL) is the local default; Postgres 16 with RLS + PgBouncer backs server mode; WORM adapters (S3 Object Lock, Azure immutable, GCS Bucket Lock) can hold evidence when configured; DuckDB and KuzuDB serve analytics and graphs.",
+    subs: [["SQLite backend", "local default, WAL mode"], ["Postgres backend", "server-mode, RLS, JSONB"], ["MetadataStore", "query_runs / store_run / append_audit"], ["S3 / Azure / GCS WORM", "object lock; immutability depends on configuration"], ["DuckDB", "in-process analytics, Parquet export"], ["Migration kit", "SQLite ↔ Postgres"]],
     cli: ["nova db upgrade", "nova migrate-to-postgres"],
     io: { in: "All subsystem writes", out: "Durable, queryable state" },
     resp: ["Abstract local (SQLite) vs server (Postgres) behind one protocol", "Offer WORM-capable evidence storage; immutability depends on its configuration", "Serve graph (KuzuDB) and analytics (DuckDB) workloads", "Migrate cleanly between backends"],
