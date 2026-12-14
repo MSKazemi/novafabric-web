@@ -169,6 +169,7 @@ const softwareApplicationSchema = {
       headline: "NovaFabric: A Black-Box Recorder for AI Agents with Sealed, Replayable, Diffable and Auditable Runs",
       url: "https://arxiv.org/abs/2610.34594",
       datePublished: "2026-10-25",
+      genre: "Technical report",
     },
   ],
   runtimePlatform: `Python ${REQUIRES_PYTHON}`,

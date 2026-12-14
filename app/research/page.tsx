@@ -87,7 +87,7 @@ export default function ResearchPage() {
         <SectionHeader
           number="01"
           title="Publications"
-          description="Peer-reviewable write-ups of the system and its measured results."
+          description="Preprints: the paper with its measured results, and a companion technical report."
         />
         <article className="max-w-2xl mb-12">
           <h3 className="text-lg font-semibold leading-snug">

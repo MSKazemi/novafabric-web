@@ -30,8 +30,7 @@ export default function ReplayDemoPage() {
         <p>
           Open the <strong>Exact</strong> tab. It replays nothing: it checks whether a byte-exact re-run is even
           possible, and for a run against a remote model the answer is no, with the reasons. Then open{" "}
-          <strong>Mocked</strong>: model replies come from the capsule, and the tool calls that ran live are marked
-          as such. In CI, <code className="font-mono">nova diff --assert-no-regressions</code> exits 1 on any
+          <strong>Mocked</strong>: recorded model replies and MCP tool results come from the capsule; anything NovaFabric does not intercept runs live. In CI, <code className="font-mono">nova diff --assert-no-regressions</code> exits 1 on any
           structural change, including added or removed calls.
         </p>
       </aside>

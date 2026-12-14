@@ -229,23 +229,22 @@ function MockedPane() {
           <span><code className="text-[var(--color-text)]">openai.chat.completions</code> · served from the capsule (980ms recorded → 0ms replay)</span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="text-[var(--color-status-pending)]">↯</span>
-          <span><code className="text-[var(--color-text)]">mcp.read-file</code> · ran live</span>
+          <span className="text-[var(--color-status-success)]">✓</span>
+          <span><code className="text-[var(--color-text)]">mcp.read-file</code> · result served from the capsule</span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="text-[var(--color-status-pending)]">↯</span>
-          <span><code className="text-[var(--color-text)]">mcp.run-tests</code> · ran live</span>
+          <span className="text-[var(--color-status-success)]">✓</span>
+          <span><code className="text-[var(--color-text)]">mcp.run-tests</code> · result served from the capsule</span>
         </li>
       </ul>
       <div className="mt-4 pt-4 border-t border-[var(--color-border)] grid grid-cols-3 gap-2 text-xs text-[var(--color-text-muted)]">
         <div><span className="text-[var(--color-text)] font-mono text-base block">2/2</span>model calls mocked</div>
-        <div><span className="text-[var(--color-text)] font-mono text-base block">0/2</span>tool calls mocked — tools run live</div>
+        <div><span className="text-[var(--color-text)] font-mono text-base block">2/2</span>MCP tool calls mocked</div>
         <div><span className="text-[var(--color-text)] font-mono text-base block">0</span>env warnings</div>
       </div>
       <p className="mt-3 text-xs text-[var(--color-text-faint)]">
-        Only synchronous, non-streaming OpenAI and Anthropic chat calls are served from the
-        capsule today, including the tool-call requests the model made. Tool results are not
-        substituted: the tools themselves run live.
+        Recorded OpenAI and Anthropic replies and recorded MCP results are served from the capsule.
+        Calls NovaFabric does not intercept, and other tools, run live: this is not a sandbox.
       </p>
     </div>
   );
