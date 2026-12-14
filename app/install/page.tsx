@@ -191,7 +191,8 @@ export default function InstallPage() {
               <Link href="/docs/ops/air-gapped-install/" className="text-amber">
                 air-gapped installation
               </Link>
-              . The core workflow (capture, validate, replay, diff, lineage) needs no network.
+              . NovaFabric itself needs no network: validation, the capsule checks, diff and lineage
+              work offline. Capture and mocked replay run your workload, which may need the network.
             </li>
             <li>
               <strong className="text-ink">Container image</strong> for server mode:{" "}
