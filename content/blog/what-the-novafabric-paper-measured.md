@@ -30,7 +30,7 @@ Agent-level results come from ten release-decision scenarios on one CPU-only hos
 
 Three of those rows need a second look.
 
-**The replay result in v1 is withdrawn.** v1 reports no live model call in 10 of 10 replays. The retained records do not support that. The harness that produced the figure counted exit status 0 or 1 as a pass and recorded every timeout as a pass, so it could not report a failure, and nothing outside the replay engine watched the model server.
+**The replay result in v1 is withdrawn.** v1 reports no live model call in 10 of 10 replays. The retained records do not support that. The harness that produced the figure counted exit status 0 or 1 as a pass and recorded every timeout as a pass, so it could not report a failure, and nothing outside the replay engine watched the model server. Replay fidelity has not been independently evaluated.
 
 **The ingest ceiling is a worker-pool property.** Little's Law, a concurrency-1 control and a worker-count intervention attribute the cap to per-worker serialisation, not saturation. It bounds how fast capsules can arrive. It says nothing about the cost of capture or sealing.
 
