@@ -243,8 +243,10 @@ function MockedPane() {
         <div><span className="text-[var(--color-text)] font-mono text-base block">0</span>env warnings</div>
       </div>
       <p className="mt-3 text-xs text-[var(--color-text-faint)]">
-        Recorded OpenAI and Anthropic replies and recorded MCP results are served from the capsule.
-        Calls NovaFabric does not intercept, and other tools, run live: this is not a sandbox.
+        Recorded OpenAI and Anthropic replies, and recorded results of the Python MCP client&apos;s{' '}
+        <code>call_tool</code>, are served from the capsule. A <code>call_tool</code> with no recorded result is
+        refused by default, and the live tool is not run. Other MCP operations and tools NovaFabric does not intercept run live:
+        this is not a sandbox, and replay is not guaranteed to run offline.
       </p>
     </div>
   );
