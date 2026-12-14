@@ -51,8 +51,9 @@ export default function EvidenceSpine() {
             Self-contained · works today
           </p>
           <p className="text-muted text-[15px] md:text-sm leading-relaxed">
-            Every core capability runs on a single machine — no server, no
-            network — storing everything on the local filesystem.
+            Every core capability runs on a single machine with no NovaFabric server, storing
+            everything on the local filesystem. Capture and mocked replay run your workload, which may
+            need the network.
           </p>
         </div>
         <div className="flex-1 bg-surface-2 border border-edge rounded-lg px-5 py-4">

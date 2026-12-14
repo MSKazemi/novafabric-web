@@ -70,7 +70,8 @@ export default function PrimitivesPage() {
         <p className="text-muted text-[15px] md:text-sm leading-relaxed mb-8 max-w-2xl">
           Start with Asset Registry to declare what you&apos;re running. Wrap execution with Run
           Capsule. Seal and export tamper-evident evidence with the Evidence Bundle. Query history
-          with Lineage Graph. Replay any capsule with Replay Engine. All five work together or
+          with Lineage Graph. Inspect any capsule, or re-run a supported
+          Python run against its recorded responses, with Replay Engine. All five work together or
           independently.
         </p>
 
