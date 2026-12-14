@@ -261,7 +261,7 @@ const C: Record<string, Comp> = {
     subs: [["SQLite backend", "local default, WAL mode"], ["Postgres backend", "server-mode, RLS, JSONB"], ["MetadataStore", "query_runs / store_run / append_audit"], ["S3 / Azure / GCS WORM", "write-once compliance storage"], ["DuckDB", "in-process analytics, Parquet export"], ["Migration kit", "SQLite ↔ Postgres"]],
     cli: ["nova db upgrade", "nova migrate-to-postgres"],
     io: { in: "All subsystem writes", out: "Durable, queryable state" },
-    resp: ["Abstract local (SQLite) vs server (Postgres) behind one protocol", "Provide WORM-backed immutable evidence storage", "Serve graph (KuzuDB) and analytics (DuckDB) workloads", "Migrate cleanly between backends"],
+    resp: ["Abstract local (SQLite) vs server (Postgres) behind one protocol", "Offer WORM-capable evidence storage; immutability depends on its configuration", "Serve graph (KuzuDB) and analytics (DuckDB) workloads", "Migrate cleanly between backends"],
     files: [["storage/_base.py", "StorageBackend protocol"], ["storage/_sqlite.py", "SQLite"], ["storage/_postgres.py", "Postgres"], ["storage/worm.py", "WORM adapters"]],
   },
   evfabric: {
