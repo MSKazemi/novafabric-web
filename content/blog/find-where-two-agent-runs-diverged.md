@@ -202,7 +202,7 @@ $ nova diff "$BAD" "$FIXED" --output-format github-annotation
 Read the gate for what it is: it answers "did anything change?", not "did it get
 worse?". A safer answer fails it just as a riskier one does, as it did here.
 
-### Optional: replay the first run with no live model call
+### Optional: replay the first run with the model server stopped
 
 [Mocked replay](/docs/architecture/replay-modes/) re-runs the command and serves the
 model replies recorded in the capsule. With the mock server stopped and `outputs/`

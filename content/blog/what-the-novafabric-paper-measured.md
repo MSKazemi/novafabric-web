@@ -8,7 +8,7 @@ excerpt: The NovaFabric arXiv paper's results at the scope each was measured, th
 ---
 
 <aside class="callout" role="note">
-<p><strong>Status: preprint results, corrected where noted.</strong> This post follows <a href="https://arxiv.org/abs/2609.12582">arXiv:2609.12582</a>, a preprint, and the maturity of the system it evaluates is experimental. The posted version (v1) differs from this post in the places listed under <a href="#where-this-post-differs-from-arxiv-v1">Where this post differs from arXiv v1</a>. A revised version is in preparation. For an overview of the paper, read <a href="/blog/novafabric-on-arxiv-what-the-paper-covers/">what the paper covers</a> first.</p>
+<p><strong>Status: preprint results, corrected where noted.</strong> This post follows <a href="https://arxiv.org/abs/2609.12582">arXiv:2609.12582</a>, a preprint, and the maturity of the system it evaluates is experimental. Version 2 of the paper, dated 10 December 2026, is now posted. The places where version 1 differs from this post are listed under <a href="#where-this-post-differs-from-arxiv-v1">Where this post differs from arXiv v1</a>. For an overview of the paper, read <a href="/blog/novafabric-on-arxiv-what-the-paper-covers/">what the paper covers</a> first.</p>
 </aside>
 
 The paper asks eight research questions about NovaFabric and reports each at the scope it was measured. This post lists the results, then the defects the evaluation turned up, because the defects are the more useful half.
